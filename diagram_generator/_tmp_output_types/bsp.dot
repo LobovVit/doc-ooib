@@ -1,0 +1,75 @@
+digraph G {
+  graph [
+    rankdir=TB,
+    splines=line,
+    overlap=false,
+    newrank=true,
+    nodesep=0.08,
+    ranksep=0.16,
+    pad=0.02,
+    margin=0.01,
+    bgcolor="#ffffff",
+    ratio=compress,
+    size="16,10!",
+    labelloc=t,
+    label="bsp — архитектурная схема БД по типам",
+    fontsize=18,
+    fontname="Arial"
+  ];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [color="#9fc5e8", arrowsize=0.45, penwidth=0.7];
+  subgraph cluster_business {
+    label="Бизнес-объекты";
+    color="#6aa84f";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "doc_d_001" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_001</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">transport_history</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_001_ed108" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_001_ed108</B></TD></TR><TR><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT">external_id</TD></TR><TR><TD ALIGN="LEFT">requires_classification</TD></TR><TR><TD ALIGN="LEFT">tags</TD></TR><TR><TD ALIGN="LEFT">orgs</TD></TR><TR><TD ALIGN="LEFT">signatures</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">idt</TD></TR><TR><TD ALIGN="LEFT">tofk</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_001_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_001_entry</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">parent_id</TD></TR><TR><TD ALIGN="LEFT">registry_no</TD></TR><TR><TD ALIGN="LEFT">order_no</TD></TR><TR><TD ALIGN="LEFT">order_date</TD></TR><TR><TD ALIGN="LEFT">operation_id</TD></TR><TR><TD ALIGN="LEFT">transaction_date</TD></TR><TR><TD ALIGN="LEFT">transaction_amount</TD></TR><TR><TD ALIGN="LEFT">transaction_id</TD></TR><TR><TD ALIGN="LEFT">sender_id</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_001"; "doc_d_001_ed108"; }
+    "doc_d_001" -> "doc_d_001_entry" [style=invis, weight=15, minlen=1, constraint=true];
+    "doc_d_003" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_003</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">tofk</TD></TR><TR><TD ALIGN="LEFT">treasury_account</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_003_extended" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_003_extended</B></TD></TR><TR><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">tofk</TD></TR><TR><TD ALIGN="LEFT">treasury_account</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_003"; "doc_d_003_extended"; }
+    "doc_d_016" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_016</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">document_name</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_016_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_016_entry</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">parent_id</TD></TR><TR><TD ALIGN="LEFT">debit_credit_type</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="LEFT">document_date</TD></TR><TR><TD ALIGN="LEFT">payment_document_external_id</TD></TR><TR><TD ALIGN="LEFT">payment_document_type</TD></TR><TR><TD ALIGN="LEFT">amount</TD></TR><TR><TD ALIGN="LEFT">processed</TD></TR><TR><TD ALIGN="LEFT">transaction_kind</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_016"; "doc_d_016_entry"; }
+    "doc_d_019" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_019</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">transport_history</TD></TR><TR><TD ALIGN="LEFT">links</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_019_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_019_entry</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">parent_id</TD></TR><TR><TD ALIGN="LEFT">order_external_id</TD></TR><TR><TD ALIGN="LEFT">order_date</TD></TR><TR><TD ALIGN="LEFT">order_no</TD></TR><TR><TD ALIGN="LEFT">registry_no</TD></TR><TR><TD ALIGN="LEFT">unclassified_registration_date</TD></TR><TR><TD ALIGN="LEFT">sender_inn</TD></TR><TR><TD ALIGN="LEFT">sender_kpp</TD></TR><TR><TD ALIGN="LEFT">recipient_inn</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_019"; "doc_d_019_entry"; }
+    "doc_d_022" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_022</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">transport_history</TD></TR><TR><TD ALIGN="LEFT">links</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_022_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_022_entry</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">parent_id</TD></TR><TR><TD ALIGN="LEFT">line_no</TD></TR><TR><TD ALIGN="LEFT">treasury_account_statement_date</TD></TR><TR><TD ALIGN="LEFT">receipt_technical_id</TD></TR><TR><TD ALIGN="LEFT">payment_document_id</TD></TR><TR><TD ALIGN="LEFT">payment_document_no</TD></TR><TR><TD ALIGN="LEFT">payment_document_date</TD></TR><TR><TD ALIGN="LEFT">payment_document_type</TD></TR><TR><TD ALIGN="LEFT">sender_name</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_022"; "doc_d_022_entry"; }
+    "doc_d_027" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_027</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">transport_history</TD></TR><TR><TD ALIGN="LEFT">links</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "doc_d_027_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_027_entry</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">parent_id</TD></TR><TR><TD ALIGN="LEFT">immediate_analytical_group</TD></TR><TR><TD ALIGN="LEFT">immediate_bcc</TD></TR><TR><TD ALIGN="LEFT">immediate_account</TD></TR><TR><TD ALIGN="LEFT">immediate_oktmo</TD></TR><TR><TD ALIGN="LEFT">currency_line_amount</TD></TR><TR><TD ALIGN="LEFT">line_amount</TD></TR><TR><TD ALIGN="LEFT">registration_date</TD></TR><TR><TD ALIGN="LEFT">tofk</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_027"; "doc_d_027_entry"; }
+    "doc_d_002" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_002</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">created_date</TD></TR><TR><TD ALIGN="LEFT">created_by_id</TD></TR><TR><TD ALIGN="LEFT">created_by_name</TD></TR><TR><TD ALIGN="LEFT">last_changed_date</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_id</TD></TR><TR><TD ALIGN="LEFT">last_changed_by_name</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="LEFT">document_date</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "payment_documents" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>payment_documents</B></TD></TR><TR><TD ALIGN="LEFT">idt</TD></TR><TR><TD ALIGN="LEFT">document_no</TD></TR><TR><TD ALIGN="LEFT">document_date</TD></TR><TR><TD ALIGN="LEFT">execution_date</TD></TR><TR><TD ALIGN="LEFT">amount</TD></TR><TR><TD ALIGN="LEFT">currency</TD></TR><TR><TD ALIGN="LEFT">transaction_type_code</TD></TR><TR><TD ALIGN="LEFT">document_type</TD></TR><TR><TD ALIGN="LEFT">basis_document_kind</TD></TR><TR><TD ALIGN="LEFT">basis_document_kind_name</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "doc_d_001"; "doc_d_003"; "doc_d_016"; "doc_d_019"; }
+    { rank=same; "doc_d_022"; "doc_d_027"; "doc_d_002"; "payment_documents"; }
+    "doc_d_001" -> "doc_d_022" [style=invis, weight=30, minlen=1, constraint=true];
+  }
+  subgraph cluster_technical {
+    label="Технические таблицы";
+    color="#3c78d8";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "databasechangelog" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangelog</B></TD></TR><TR><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT">author</TD></TR><TR><TD ALIGN="LEFT">filename</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "databasechangeloglock" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangeloglock</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">locked</TD></TR><TR><TD ALIGN="LEFT">lockgranted</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "example" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>example</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">code</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "rms_deletions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_deletions</B></TD></TR><TR><TD ALIGN="LEFT">schema_name</TD></TR><TR><TD ALIGN="LEFT">table_name</TD></TR><TR><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "rms_modifications" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_modifications</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">object_type</TD></TR><TR><TD ALIGN="LEFT">instant</TD></TR></TABLE>>];
+    "rms_runtime_migrations" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_runtime_migrations</B></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">object_type</TD></TR><TR><TD ALIGN="LEFT">code</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    "view_definitions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='2' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>view_definitions</B></TD></TR><TR><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT">schema_name</TD></TR><TR><TD ALIGN="LEFT">view_name</TD></TR><TR><TD ALIGN="CENTER"><I>...</I></TD></TR></TABLE>>];
+    { rank=same; "databasechangelog"; "databasechangeloglock"; "example"; "rms_deletions"; "rms_modifications"; "rms_runtime_migrations"; }
+    "databasechangelog" -> "view_definitions" [style=invis, weight=10, minlen=1, constraint=true];
+  }
+  "doc_d_001" -> "databasechangelog" [style=invis, weight=40, minlen=2, constraint=true];
+  "doc_d_001_entry" -> "doc_d_001" [constraint=false, color="#9fc5e8"];
+  "doc_d_016_entry" -> "doc_d_016" [constraint=false, color="#9fc5e8"];
+  "doc_d_019_entry" -> "doc_d_019" [constraint=false, color="#9fc5e8"];
+  "doc_d_022_entry" -> "doc_d_022" [constraint=false, color="#9fc5e8"];
+  "doc_d_027_entry" -> "doc_d_027" [constraint=false, color="#9fc5e8"];
+}

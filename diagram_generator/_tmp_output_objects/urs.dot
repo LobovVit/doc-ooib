@@ -1,0 +1,40 @@
+digraph G {
+  graph [
+    rankdir=TB,
+    splines=line,
+    overlap=false,
+    newrank=true,
+    nodesep=0.08,
+    ranksep=0.16,
+    pad=0.02,
+    margin=0.01,
+    bgcolor="#ffffff",
+    ratio=compress,
+    size="16,10!",
+    labelloc=t,
+    label="urs — архитектурная схема БД по объектам",
+    fontsize=18,
+    fontname="Arial"
+  ];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [color="#9fc5e8", arrowsize=0.45, penwidth=0.7];
+  subgraph cluster_business {
+    label="Бизнес-объекты";
+    color="#6aa84f";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+  }
+  subgraph cluster_technical {
+    label="Технические таблицы";
+    color="#3c78d8";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "databasechangelog" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangelog</B></TD></TR></TABLE>>];
+    "databasechangeloglock" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangeloglock</B></TD></TR></TABLE>>];
+    "example" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>example</B></TD></TR></TABLE>>];
+    "rms_deletions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_deletions</B></TD></TR></TABLE>>];
+    { rank=same; "databasechangelog"; "databasechangeloglock"; "example"; "rms_deletions"; }
+  }
+}

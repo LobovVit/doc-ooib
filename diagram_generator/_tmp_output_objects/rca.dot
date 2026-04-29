@@ -1,0 +1,108 @@
+digraph G {
+  graph [
+    rankdir=TB,
+    splines=line,
+    overlap=false,
+    newrank=true,
+    nodesep=0.08,
+    ranksep=0.16,
+    pad=0.02,
+    margin=0.01,
+    bgcolor="#ffffff",
+    ratio=compress,
+    size="16,10!",
+    labelloc=t,
+    label="rca — архитектурная схема БД по объектам",
+    fontsize=18,
+    fontname="Arial"
+  ];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [color="#9fc5e8", arrowsize=0.45, penwidth=0.7];
+  subgraph cluster_business {
+    label="Бизнес-объекты";
+    color="#6aa84f";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "doc_d_009" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_009</B></TD></TR></TABLE>>];
+    "doc_d_009_credit_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_009_credit_entry</B></TD></TR></TABLE>>];
+    "doc_d_009_debit_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_009_debit_entry</B></TD></TR></TABLE>>];
+    "doc_d_009_operation_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_009_operation_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_009"; "doc_d_009_credit_entry"; }
+    { rank=same; "doc_d_009_debit_entry"; "doc_d_009_operation_entry"; }
+    "doc_d_009" -> "doc_d_009_debit_entry" [style=invis, weight=10, minlen=1, constraint=true];
+    "doc_d_011" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_011</B></TD></TR></TABLE>>];
+    "doc_d_011_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_011_entry</B></TD></TR></TABLE>>];
+    "doc_d_011_excess" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_011_excess</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_011"; "doc_d_011_entry"; }
+    "doc_d_011" -> "doc_d_011_excess" [style=invis, weight=10, minlen=1, constraint=true];
+    "doc_d_012" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_012</B></TD></TR></TABLE>>];
+    "doc_d_012_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_012_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_012"; "doc_d_012_entry"; }
+    "doc_d_015" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_015</B></TD></TR></TABLE>>];
+    "doc_d_015_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_015_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_015"; "doc_d_015_entry"; }
+    "doc_d_025" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_025</B></TD></TR></TABLE>>];
+    "doc_d_025_budget_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_025_budget_entry</B></TD></TR></TABLE>>];
+    "doc_d_025_local_budget_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_025_local_budget_entry</B></TD></TR></TABLE>>];
+    "doc_d_025_secondary_transfer_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_025_secondary_transfer_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_025"; "doc_d_025_budget_entry"; }
+    { rank=same; "doc_d_025_local_budget_entry"; "doc_d_025_secondary_transfer_entry"; }
+    "doc_d_025" -> "doc_d_025_local_budget_entry" [style=invis, weight=10, minlen=1, constraint=true];
+    "doc_d_026" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_026</B></TD></TR></TABLE>>];
+    "doc_d_026_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_026_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_026"; "doc_d_026_entry"; }
+    "doc_d_029" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_029</B></TD></TR></TABLE>>];
+    "doc_d_029_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_029_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_029"; "doc_d_029_entry"; }
+    "doc_d_031" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_031</B></TD></TR></TABLE>>];
+    "doc_d_031_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_031_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_031"; "doc_d_031_entry"; }
+    "doc_d_034" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_034</B></TD></TR></TABLE>>];
+    "doc_d_034_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_034_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_034"; "doc_d_034_entry"; }
+    "doc_d_010" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_010</B></TD></TR></TABLE>>];
+    "doc_d_011012" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_011012</B></TD></TR></TABLE>>];
+    "doc_d_013" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_013</B></TD></TR></TABLE>>];
+    "doc_d_014" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_014</B></TD></TR></TABLE>>];
+    "doc_d_018" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_018</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_009"; "doc_d_011"; "doc_d_012"; "doc_d_015"; }
+    { rank=same; "doc_d_025"; "doc_d_026"; "doc_d_029"; "doc_d_031"; }
+    { rank=same; "doc_d_034"; "doc_d_010"; "doc_d_011012"; "doc_d_013"; }
+    { rank=same; "doc_d_014"; "doc_d_018"; }
+    "doc_d_009" -> "doc_d_025" [style=invis, weight=20, minlen=1, constraint=true];
+    "doc_d_025" -> "doc_d_034" [style=invis, weight=20, minlen=1, constraint=true];
+    "doc_d_034" -> "doc_d_014" [style=invis, weight=20, minlen=1, constraint=true];
+  }
+  subgraph cluster_technical {
+    label="Технические таблицы";
+    color="#3c78d8";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "databasechangelog" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangelog</B></TD></TR></TABLE>>];
+    "databasechangeloglock" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangeloglock</B></TD></TR></TABLE>>];
+    "example" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>example</B></TD></TR></TABLE>>];
+    "rms_deletions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_deletions</B></TD></TR></TABLE>>];
+    "rms_modifications" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_modifications</B></TD></TR></TABLE>>];
+    "rms_runtime_migrations" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_runtime_migrations</B></TD></TR></TABLE>>];
+    "view_definitions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>view_definitions</B></TD></TR></TABLE>>];
+    { rank=same; "databasechangelog"; "databasechangeloglock"; "example"; "rms_deletions"; "rms_modifications"; "rms_runtime_migrations"; }
+    "databasechangelog" -> "view_definitions" [style=invis, weight=10, minlen=1, constraint=true];
+  }
+  "doc_d_009" -> "databasechangelog" [style=invis, weight=30, minlen=2, constraint=true];
+  "doc_d_009_credit_entry" -> "doc_d_009" [constraint=false, color="#9fc5e8"];
+  "doc_d_009_debit_entry" -> "doc_d_009" [constraint=false, color="#9fc5e8"];
+  "doc_d_009_operation_entry" -> "doc_d_009" [constraint=false, color="#9fc5e8"];
+  "doc_d_011_entry" -> "doc_d_011" [constraint=false, color="#9fc5e8"];
+  "doc_d_011_excess" -> "doc_d_011" [constraint=false, color="#9fc5e8"];
+  "doc_d_012_entry" -> "doc_d_012" [constraint=false, color="#9fc5e8"];
+  "doc_d_015_entry" -> "doc_d_015" [constraint=false, color="#9fc5e8"];
+  "doc_d_025_budget_entry" -> "doc_d_025" [constraint=false, color="#9fc5e8"];
+  "doc_d_025_local_budget_entry" -> "doc_d_025" [constraint=false, color="#9fc5e8"];
+  "doc_d_025_secondary_transfer_entry" -> "doc_d_025" [constraint=false, color="#9fc5e8"];
+  "doc_d_026_entry" -> "doc_d_026" [constraint=false, color="#9fc5e8"];
+  "doc_d_029_entry" -> "doc_d_029" [constraint=false, color="#9fc5e8"];
+  "doc_d_031_entry" -> "doc_d_031" [constraint=false, color="#9fc5e8"];
+  "doc_d_034_entry" -> "doc_d_034" [constraint=false, color="#9fc5e8"];
+}

@@ -1,0 +1,32 @@
++-----------------------+---------------+-----------------------------+-------------+----------------------------------+
+|      table_name       |  column_name  |          data_type          | is_nullable |          column_default          |
++-----------------------+---------------+-----------------------------+-------------+----------------------------------+
+| databasechangelog     | id            | character varying           | NO          |                                  |
+| databasechangelog     | author        | character varying           | NO          |                                  |
+| databasechangelog     | filename      | character varying           | NO          |                                  |
+| databasechangelog     | dateexecuted  | timestamp without time zone | NO          |                                  |
+| databasechangelog     | orderexecuted | integer                     | NO          |                                  |
+| databasechangelog     | exectype      | character varying           | NO          |                                  |
+| databasechangelog     | md5sum        | character varying           | YES         |                                  |
+| databasechangelog     | description   | character varying           | YES         |                                  |
+| databasechangelog     | comments      | character varying           | YES         |                                  |
+| databasechangelog     | tag           | character varying           | YES         |                                  |
+| databasechangelog     | liquibase     | character varying           | YES         |                                  |
+| databasechangelog     | contexts      | character varying           | YES         |                                  |
+| databasechangelog     | labels        | character varying           | YES         |                                  |
+| databasechangelog     | deployment_id | character varying           | YES         |                                  |
+| databasechangeloglock | id            | integer                     | NO          |                                  |
+| databasechangeloglock | locked        | boolean                     | NO          |                                  |
+| databasechangeloglock | lockgranted   | timestamp without time zone | YES         |                                  |
+| databasechangeloglock | lockedby      | character varying           | YES         |                                  |
+| example               | id            | uuid                        | NO          | public.gen_random_uuid()         |
+| example               | code          | character varying           | NO          |                                  |
+| example               | name          | character varying           | NO          |                                  |
+| example               | archived      | boolean                     | NO          | false                            |
+| example               | extra_fields  | jsonb                       | NO          | '{}'::jsonb                      |
+| rms_deletions         | schema_name   | text                        | NO          |                                  |
+| rms_deletions         | table_name    | text                        | NO          |                                  |
+| rms_deletions         | id            | uuid                        | NO          |                                  |
+| rms_deletions         | deleted       | timestamp without time zone | YES         | (now() AT TIME ZONE 'utc'::text) |
++-----------------------+---------------+-----------------------------+-------------+----------------------------------+
+

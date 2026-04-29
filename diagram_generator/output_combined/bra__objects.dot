@@ -1,0 +1,96 @@
+digraph G {
+  graph [
+    rankdir=TB,
+    splines=line,
+    overlap=false,
+    newrank=true,
+    nodesep=0.08,
+    ranksep=0.16,
+    pad=0.02,
+    margin=0.01,
+    bgcolor="#ffffff",
+    ratio=compress,
+    size="16,10!",
+    labelloc=t,
+    label="bra — архитектурная схема БД по объектам",
+    fontsize=18,
+    fontname="Arial"
+  ];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [color="#9fc5e8", arrowsize=0.45, penwidth=0.7];
+  subgraph cluster_business {
+    label="Бизнес-объекты";
+    color="#6aa84f";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "doc_d_004" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_004</B></TD></TR></TABLE>>];
+    "doc_d_004_basis_document" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_004_basis_document</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_004"; "doc_d_004_basis_document"; }
+    "doc_d_008" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_008</B></TD></TR></TABLE>>];
+    "doc_d_008_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_008_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_008"; "doc_d_008_entry"; }
+    "doc_d_020" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_020</B></TD></TR></TABLE>>];
+    "doc_d_020_change_requisites" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_020_change_requisites</B></TD></TR></TABLE>>];
+    "doc_d_020_docs_requisites" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_020_docs_requisites</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_020"; "doc_d_020_change_requisites"; }
+    "doc_d_020" -> "doc_d_020_docs_requisites" [style=invis, weight=10, minlen=1, constraint=true];
+    "doc_d_023" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_023</B></TD></TR></TABLE>>];
+    "doc_d_023_requisites" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_023_requisites</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_023"; "doc_d_023_requisites"; }
+    "doc_d_024" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_024</B></TD></TR></TABLE>>];
+    "doc_d_024_requisites" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_024_requisites</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_024"; "doc_d_024_requisites"; }
+    "doc_d_028" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_028</B></TD></TR></TABLE>>];
+    "doc_d_028_accounting_data" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_028_accounting_data</B></TD></TR></TABLE>>];
+    "doc_d_028_info_about_indicators" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_028_info_about_indicators</B></TD></TR></TABLE>>];
+    "doc_d_028_source_docs" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_028_source_docs</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_028"; "doc_d_028_accounting_data"; }
+    { rank=same; "doc_d_028_info_about_indicators"; "doc_d_028_source_docs"; }
+    "doc_d_028" -> "doc_d_028_info_about_indicators" [style=invis, weight=10, minlen=1, constraint=true];
+    "doc_d_036" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_036</B></TD></TR></TABLE>>];
+    "doc_d_036_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_036_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_036"; "doc_d_036_entry"; }
+    "doc_d_037" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_037</B></TD></TR></TABLE>>];
+    "doc_d_037_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_037_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_037"; "doc_d_037_entry"; }
+    "doc_d_039" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_039</B></TD></TR></TABLE>>];
+    "doc_d_039_entry" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#fce5cd" ALIGN="CENTER"><B>doc_d_039_entry</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_039"; "doc_d_039_entry"; }
+    "doc_d_017" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_017</B></TD></TR></TABLE>>];
+    "doc_d_021" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='165'><TR><TD BGCOLOR="#d9ead3" ALIGN="CENTER"><B>doc_d_021</B></TD></TR></TABLE>>];
+    { rank=same; "doc_d_004"; "doc_d_008"; "doc_d_020"; "doc_d_023"; }
+    { rank=same; "doc_d_024"; "doc_d_028"; "doc_d_036"; "doc_d_037"; }
+    { rank=same; "doc_d_039"; "doc_d_017"; "doc_d_021"; }
+    "doc_d_004" -> "doc_d_024" [style=invis, weight=20, minlen=1, constraint=true];
+    "doc_d_024" -> "doc_d_039" [style=invis, weight=20, minlen=1, constraint=true];
+  }
+  subgraph cluster_technical {
+    label="Технические таблицы";
+    color="#3c78d8";
+    style="rounded";
+    penwidth=1.2;
+    margin=10;
+    "databasechangelog" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangelog</B></TD></TR></TABLE>>];
+    "databasechangeloglock" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>databasechangeloglock</B></TD></TR></TABLE>>];
+    "example" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>example</B></TD></TR></TABLE>>];
+    "rms_deletions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_deletions</B></TD></TR></TABLE>>];
+    "rms_modifications" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_modifications</B></TD></TR></TABLE>>];
+    "rms_runtime_migrations" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>rms_runtime_migrations</B></TD></TR></TABLE>>];
+    "view_definitions" [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0' CELLPADDING='4' WIDTH='150'><TR><TD BGCOLOR="#d9e2f3" ALIGN="CENTER"><B>view_definitions</B></TD></TR></TABLE>>];
+    { rank=same; "databasechangelog"; "databasechangeloglock"; "example"; "rms_deletions"; "rms_modifications"; "rms_runtime_migrations"; }
+    "databasechangelog" -> "view_definitions" [style=invis, weight=10, minlen=1, constraint=true];
+  }
+  "doc_d_004" -> "databasechangelog" [style=invis, weight=30, minlen=2, constraint=true];
+  "doc_d_004_basis_document" -> "doc_d_004" [constraint=false, color="#9fc5e8"];
+  "doc_d_008_entry" -> "doc_d_008" [constraint=false, color="#9fc5e8"];
+  "doc_d_020_change_requisites" -> "doc_d_020" [constraint=false, color="#9fc5e8"];
+  "doc_d_020_docs_requisites" -> "doc_d_020" [constraint=false, color="#9fc5e8"];
+  "doc_d_024_requisites" -> "doc_d_024" [constraint=false, color="#9fc5e8"];
+  "doc_d_028_accounting_data" -> "doc_d_028" [constraint=false, color="#9fc5e8"];
+  "doc_d_028_info_about_indicators" -> "doc_d_028" [constraint=false, color="#9fc5e8"];
+  "doc_d_028_source_docs" -> "doc_d_028" [constraint=false, color="#9fc5e8"];
+  "doc_d_036_entry" -> "doc_d_036" [constraint=false, color="#9fc5e8"];
+  "doc_d_037_entry" -> "doc_d_037" [constraint=false, color="#9fc5e8"];
+  "doc_d_039_entry" -> "doc_d_039" [constraint=false, color="#9fc5e8"];
+}

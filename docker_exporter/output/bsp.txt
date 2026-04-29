@@ -1,0 +1,1111 @@
++------------------------+--------------------------------------------------+-----------------------------+-------------+--------------------------------------------------+
+|       table_name       |                   column_name                    |          data_type          | is_nullable |                  column_default                  |
++------------------------+--------------------------------------------------+-----------------------------+-------------+--------------------------------------------------+
+| databasechangelog      | id                                               | character varying           | NO          |                                                  |
+| databasechangelog      | author                                           | character varying           | NO          |                                                  |
+| databasechangelog      | filename                                         | character varying           | NO          |                                                  |
+| databasechangelog      | dateexecuted                                     | timestamp without time zone | NO          |                                                  |
+| databasechangelog      | orderexecuted                                    | integer                     | NO          |                                                  |
+| databasechangelog      | exectype                                         | character varying           | NO          |                                                  |
+| databasechangelog      | md5sum                                           | character varying           | YES         |                                                  |
+| databasechangelog      | description                                      | character varying           | YES         |                                                  |
+| databasechangelog      | comments                                         | character varying           | YES         |                                                  |
+| databasechangelog      | tag                                              | character varying           | YES         |                                                  |
+| databasechangelog      | liquibase                                        | character varying           | YES         |                                                  |
+| databasechangelog      | contexts                                         | character varying           | YES         |                                                  |
+| databasechangelog      | labels                                           | character varying           | YES         |                                                  |
+| databasechangelog      | deployment_id                                    | character varying           | YES         |                                                  |
+| databasechangeloglock  | id                                               | integer                     | NO          |                                                  |
+| databasechangeloglock  | locked                                           | boolean                     | NO          |                                                  |
+| databasechangeloglock  | lockgranted                                      | timestamp without time zone | YES         |                                                  |
+| databasechangeloglock  | lockedby                                         | character varying           | YES         |                                                  |
+| doc_d_001              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_001              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_001              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_001              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_001              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_001              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_001              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_001              | status                                           | text                        | NO          |                                                  |
+| doc_d_001              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_001              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_001              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_001              | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_001              | basis_document_kind                              | text                        | YES         |                                                  |
+| doc_d_001              | basis_document_kind_name                         | text                        | YES         |                                                  |
+| doc_d_001              | transaction_type_code                            | text                        | YES         |                                                  |
+| doc_d_001              | transaction_type_name                            | text                        | YES         |                                                  |
+| doc_d_001              | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_001              | sender_kpp                                       | text                        | YES         |                                                  |
+| doc_d_001              | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_001              | sender_treasury_account                          | text                        | YES         |                                                  |
+| doc_d_001              | sender_bank_bic                                  | text                        | YES         |                                                  |
+| doc_d_001              | sender_bank                                      | text                        | YES         |                                                  |
+| doc_d_001              | sender_bank_correspondent_account                | text                        | YES         |                                                  |
+| doc_d_001              | recipient_inn                                    | text                        | YES         |                                                  |
+| doc_d_001              | recipient_kpp                                    | text                        | YES         |                                                  |
+| doc_d_001              | recipient_name                                   | text                        | YES         |                                                  |
+| doc_d_001              | recipient_treasury_account                       | text                        | YES         |                                                  |
+| doc_d_001              | recipient_bank_bic                               | text                        | YES         |                                                  |
+| doc_d_001              | recipient_bank                                   | text                        | YES         |                                                  |
+| doc_d_001              | recipient_bank_correspondent_account             | text                        | YES         |                                                  |
+| doc_d_001              | delivery_date                                    | date                        | YES         |                                                  |
+| doc_d_001              | filing_date                                      | date                        | YES         |                                                  |
+| doc_d_001              | charge_date                                      | date                        | YES         |                                                  |
+| doc_d_001              | transaction_id                                   | text                        | YES         |                                                  |
+| doc_d_001              | transaction_kind                                 | text                        | YES         |                                                  |
+| doc_d_001              | transaction_precedence                           | text                        | YES         |                                                  |
+| doc_d_001              | settlement_reserved                              | text                        | YES         |                                                  |
+| doc_d_001              | transaction_purpose_code                         | text                        | YES         |                                                  |
+| doc_d_001              | transaction_purpose                              | text                        | YES         |                                                  |
+| doc_d_001              | sender_status                                    | text                        | YES         |                                                  |
+| doc_d_001              | recipient_bcc                                    | text                        | YES         |                                                  |
+| doc_d_001              | recipient_oktmo                                  | text                        | YES         |                                                  |
+| doc_d_001              | transaction_basis                                | text                        | YES         |                                                  |
+| doc_d_001              | tax_period                                       | text                        | YES         |                                                  |
+| doc_d_001              | basis_document_no                                | text                        | YES         |                                                  |
+| doc_d_001              | basis_document_date                              | text                        | YES         |                                                  |
+| doc_d_001              | payment_kind                                     | text                        | YES         |                                                  |
+| doc_d_001              | recipient_delivery_date                          | date                        | YES         |                                                  |
+| doc_d_001              | participant_bank_bic                             | text                        | YES         |                                                  |
+| doc_d_001              | participant_scenario                             | text                        | YES         |                                                  |
+| doc_d_001              | order_condition                                  | text                        | YES         |                                                  |
+| doc_d_001              | author_id                                        | text                        | YES         |                                                  |
+| doc_d_001              | order_canceled                                   | boolean                     | YES         |                                                  |
+| doc_d_001              | partexec_transaction_no                          | text                        | YES         |                                                  |
+| doc_d_001              | order_kind                                       | text                        | YES         |                                                  |
+| doc_d_001              | partexec_order_no                                | text                        | YES         |                                                  |
+| doc_d_001              | partexec_order_date                              | date                        | YES         |                                                  |
+| doc_d_001              | partexec_remainder                               | numeric                     | YES         |                                                  |
+| doc_d_001              | transaction_content                              | text                        | YES         |                                                  |
+| doc_d_001              | ed_no                                            | text                        | YES         |                                                  |
+| doc_d_001              | ed_date                                          | date                        | YES         |                                                  |
+| doc_d_001              | ed_author_id                                     | text                        | YES         |                                                  |
+| doc_d_001              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_001              | ed_system_code                                   | text                        | YES         |                                                  |
+| doc_d_001              | ed_system_code_name                              | text                        | YES         |                                                  |
+| doc_d_001              | ed_scenario                                      | text                        | YES         |                                                  |
+| doc_d_001              | ed_credit_date                                   | date                        | YES         |                                                  |
+| doc_d_001              | ed_initial_session_id                            | text                        | YES         |                                                  |
+| doc_d_001              | ed_session_type                                  | text                        | YES         |                                                  |
+| doc_d_001              | ed_session_id                                    | text                        | YES         |                                                  |
+| doc_d_001              | ed_transaction_precedence                        | text                        | YES         |                                                  |
+| doc_d_001              | ed_requested_settlement_time                     | date                        | YES         |                                                  |
+| doc_d_001              | treasury_account_statement_id                    | uuid                        | YES         |                                                  |
+| doc_d_001              | treasury_account_statement_date                  | date                        | YES         |                                                  |
+| doc_d_001              | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_001              | links                                            | jsonb                       | YES         |                                                  |
+| doc_d_001              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_001              | transactions                                     | text                        | YES         |                                                  |
+| doc_d_001              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_001              | payment_term                                     | date                        | YES         |                                                  |
+| doc_d_001              | transaction_source                               | text                        | YES         |                                                  |
+| doc_d_001              | operation_id                                     | text                        | YES         |                                                  |
+| doc_d_001              | transaction_source_code                          | text                        | YES         |                                                  |
+| doc_d_001              | registration_date                                | date                        | YES         |                                                  |
+| doc_d_001              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_001              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_001              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_001              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_001              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_001              | debit_date                                       | date                        | YES         |                                                  |
+| doc_d_001              | administered_payment_id                          | uuid                        | YES         |                                                  |
+| doc_d_001              | requires_classification                          | boolean                     | YES         |                                                  |
+| doc_d_001              | line_amount                                      | numeric                     | YES         |                                                  |
+| doc_d_001              | immediate_analytical_group                       | text                        | YES         |                                                  |
+| doc_d_001              | immediate_bcc                                    | text                        | YES         |                                                  |
+| doc_d_001              | immediate_oktmo                                  | text                        | YES         |                                                  |
+| doc_d_001              | part_of                                          | text                        | YES         |                                                  |
+| doc_d_001              | immediate_account                                | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_001              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_001              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_001              | accounting_treasury_account                      | text                        | YES         |                                                  |
+| doc_d_001              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_001              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_001              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_001              | additional_financing                             | boolean                     | YES         |                                                  |
+| doc_d_001              | treasury_account                                 | text                        | YES         |                                                  |
+| doc_d_001              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_001              | refund_payment_document_id                       | uuid                        | YES         |                                                  |
+| doc_d_001              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_001              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_001              | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| doc_d_001              | immutable                                        | jsonb                       | YES         |                                                  |
+| doc_d_001              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_001              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_001              | basis_document_id                                | uuid                        | YES         |                                                  |
+| doc_d_001              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_001              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_001              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_001              | send_to_eis                                      | boolean                     | YES         |                                                  |
+| doc_d_001              | pending_accounting_events                        | ARRAY                       | YES         |                                                  |
+| doc_d_001_ed108        | id                                               | uuid                        | YES         |                                                  |
+| doc_d_001_ed108        | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_001_ed108        | requires_classification                          | boolean                     | YES         |                                                  |
+| doc_d_001_ed108        | tags                                             | ARRAY                       | YES         |                                                  |
+| doc_d_001_ed108        | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_001_ed108        | signatures                                       | jsonb                       | YES         |                                                  |
+| doc_d_001_ed108        | status                                           | text                        | YES         |                                                  |
+| doc_d_001_ed108        | idt                                              | text                        | YES         |                                                  |
+| doc_d_001_ed108        | tofk                                             | text                        | YES         |                                                  |
+| doc_d_001_ed108        | document_no                                      | text                        | YES         |                                                  |
+| doc_d_001_ed108        | document_date                                    | date                        | YES         |                                                  |
+| doc_d_001_ed108        | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_001_ed108        | charge_date                                      | date                        | YES         |                                                  |
+| doc_d_001_ed108        | treasury_account_statement_date                  | date                        | YES         |                                                  |
+| doc_d_001_ed108        | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| doc_d_001_ed108        | target_object_type                               | text                        | YES         |                                                  |
+| doc_d_001_ed108        | parent_id                                        | uuid                        | YES         |                                                  |
+| doc_d_001_ed108        | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_001_ed108        | order_no                                         | text                        | YES         |                                                  |
+| doc_d_001_ed108        | order_date                                       | date                        | YES         |                                                  |
+| doc_d_001_ed108        | operation_id                                     | text                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_date                                 | date                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_amount                               | numeric                     | YES         |                                                  |
+| doc_d_001_ed108        | transaction_id                                   | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_id                                        | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_full_name                                 | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_legal_address                             | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_id                                     | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_inn                                    | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_full_name                              | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_legal_address                          | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_name                                   | text                        | YES         |                                                  |
+| doc_d_001_ed108        | person_id                                        | text                        | YES         |                                                  |
+| doc_d_001_ed108        | person_inn                                       | text                        | YES         |                                                  |
+| doc_d_001_ed108        | person_immediate_full_name                       | text                        | YES         |                                                  |
+| doc_d_001_ed108        | person_legal_address                             | text                        | YES         |                                                  |
+| doc_d_001_ed108        | person_full_name                                 | text                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_purpose                              | text                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_info                                 | text                        | YES         |                                                  |
+| doc_d_001_ed108        | sender_status                                    | text                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_basis                                | text                        | YES         |                                                  |
+| doc_d_001_ed108        | tax_period                                       | text                        | YES         |                                                  |
+| doc_d_001_ed108        | basis_document_no                                | text                        | YES         |                                                  |
+| doc_d_001_ed108        | basis_document_date                              | text                        | YES         |                                                  |
+| doc_d_001_ed108        | transaction_kind                                 | text                        | YES         |                                                  |
+| doc_d_001_ed108        | recipient_treasury_account                       | text                        | YES         |                                                  |
+| doc_d_001_ed108        | budget_recipient_account                         | text                        | YES         |                                                  |
+| doc_d_001_entry        | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_001_entry        | parent_id                                        | uuid                        | NO          |                                                  |
+| doc_d_001_entry        | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_001_entry        | order_no                                         | text                        | YES         |                                                  |
+| doc_d_001_entry        | order_date                                       | date                        | YES         |                                                  |
+| doc_d_001_entry        | operation_id                                     | text                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_date                                 | date                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_amount                               | numeric                     | YES         |                                                  |
+| doc_d_001_entry        | transaction_id                                   | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_id                                        | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_full_name                                 | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_legal_address                             | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_id                                     | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_inn                                    | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_full_name                              | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_legal_address                          | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_name                                   | text                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_purpose                              | text                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_info                                 | text                        | YES         |                                                  |
+| doc_d_001_entry        | sender_status                                    | text                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_basis                                | text                        | YES         |                                                  |
+| doc_d_001_entry        | tax_period                                       | text                        | YES         |                                                  |
+| doc_d_001_entry        | basis_document_no                                | text                        | YES         |                                                  |
+| doc_d_001_entry        | basis_document_date                              | text                        | YES         |                                                  |
+| doc_d_001_entry        | transaction_kind                                 | text                        | YES         |                                                  |
+| doc_d_001_entry        | recipient_treasury_account                       | text                        | YES         |                                                  |
+| doc_d_001_entry        | budget_recipient_account                         | text                        | YES         |                                                  |
+| doc_d_001_entry        | person_id                                        | text                        | YES         |                                                  |
+| doc_d_001_entry        | person_inn                                       | text                        | YES         |                                                  |
+| doc_d_001_entry        | person_immediate_full_name                       | text                        | YES         |                                                  |
+| doc_d_001_entry        | person_legal_address                             | text                        | YES         |                                                  |
+| doc_d_001_entry        | person_full_name                                 | text                        | YES         |                                                  |
+| doc_d_001_entry        | last_changed_date                                | timestamp without time zone | YES         | now()                                            |
+| doc_d_001_entry        | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_001_entry        | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_001_entry        | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_002              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_002              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_002              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_002              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_002              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_002              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_002              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_002              | status                                           | text                        | NO          |                                                  |
+| doc_d_002              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_002              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_002              | execution_date                                   | date                        | YES         |                                                  |
+| doc_d_002              | currency_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_002              | currency                                         | text                        | YES         |                                                  |
+| doc_d_002              | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_002              | transaction_purpose                              | text                        | YES         |                                                  |
+| doc_d_002              | sender_analytical_group                          | text                        | YES         |                                                  |
+| doc_d_002              | transaction_id                                   | text                        | YES         |                                                  |
+| doc_d_002              | operation_id                                     | text                        | YES         |                                                  |
+| doc_d_002              | immediate_sender_inn                             | text                        | YES         |                                                  |
+| doc_d_002              | immediate_sender_kpp                             | text                        | YES         |                                                  |
+| doc_d_002              | immediate_sender_name                            | text                        | YES         |                                                  |
+| doc_d_002              | immediate_sender_account                         | text                        | YES         |                                                  |
+| doc_d_002              | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_002              | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_002              | sender_treasury_account                          | text                        | YES         |                                                  |
+| doc_d_002              | sender_bic                                       | text                        | YES         |                                                  |
+| doc_d_002              | sender_bank_name                                 | text                        | YES         |                                                  |
+| doc_d_002              | sender_correspondent_account                     | text                        | YES         |                                                  |
+| doc_d_002              | recipient_inn                                    | text                        | YES         |                                                  |
+| doc_d_002              | recipient_kpp                                    | text                        | YES         |                                                  |
+| doc_d_002              | recipient_name                                   | text                        | YES         |                                                  |
+| doc_d_002              | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_002              | recipient_treasury_account                       | text                        | YES         |                                                  |
+| doc_d_002              | recipient_bic                                    | text                        | YES         |                                                  |
+| doc_d_002              | recipient_bank_name                              | text                        | YES         |                                                  |
+| doc_d_002              | recipient_correspondent_account                  | text                        | YES         |                                                  |
+| doc_d_002              | immediate_recipient_name                         | text                        | YES         |                                                  |
+| doc_d_002              | immediate_recipient_account                      | text                        | YES         |                                                  |
+| doc_d_002              | immediate_recipient_inn                          | text                        | YES         |                                                  |
+| doc_d_002              | immediate_recipient_kpp                          | text                        | YES         |                                                  |
+| doc_d_002              | faip                                             | text                        | YES         |                                                  |
+| doc_d_002              | government_contract_id                           | text                        | YES         |                                                  |
+| doc_d_002              | sender_id                                        | text                        | YES         |                                                  |
+| doc_d_002              | sender_status                                    | text                        | YES         |                                                  |
+| doc_d_002              | bcc                                              | text                        | YES         |                                                  |
+| doc_d_002              | oktmo                                            | text                        | YES         |                                                  |
+| doc_d_002              | transaction_basis                                | text                        | YES         |                                                  |
+| doc_d_002              | tax_period                                       | text                        | YES         |                                                  |
+| doc_d_002              | basis_document_no                                | text                        | YES         |                                                  |
+| doc_d_002              | basis_document_date                              | text                        | YES         |                                                  |
+| doc_d_002              | partexec_transaction_no                          | text                        | YES         |                                                  |
+| doc_d_002              | partexec_order_no                                | text                        | YES         |                                                  |
+| doc_d_002              | partexec_order_date                              | date                        | YES         |                                                  |
+| doc_d_002              | partexec_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_002              | partexec_remainder                               | numeric                     | YES         |                                                  |
+| doc_d_002              | ed_no                                            | text                        | YES         |                                                  |
+| doc_d_002              | basis_document_kind                              | text                        | YES         |                                                  |
+| doc_d_002              | basis_document_kind_name                         | text                        | YES         |                                                  |
+| doc_d_002              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_002              | sender_bank                                      | text                        | YES         |                                                  |
+| doc_d_002              | recipient_bank                                   | text                        | YES         |                                                  |
+| doc_d_002              | treasury_account_statement_id                    | uuid                        | YES         |                                                  |
+| doc_d_002              | treasury_account_statement_date                  | date                        | YES         |                                                  |
+| doc_d_002              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_002              | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_002              | links                                            | jsonb                       | YES         |                                                  |
+| doc_d_002              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_002              | transactions                                     | text                        | YES         |                                                  |
+| doc_d_002              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_002              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_002              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_002              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_002              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_002              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_002              | registry_kind                                    | text                        | YES         |                                                  |
+| doc_d_002              | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_002              | administered_payment_id                          | uuid                        | YES         |                                                  |
+| doc_d_002              | requires_classification                          | boolean                     | YES         |                                                  |
+| doc_d_002              | line_amount                                      | numeric                     | YES         |                                                  |
+| doc_d_002              | immediate_analytical_group                       | text                        | YES         |                                                  |
+| doc_d_002              | immediate_bcc                                    | text                        | YES         |                                                  |
+| doc_d_002              | immediate_oktmo                                  | text                        | YES         |                                                  |
+| doc_d_002              | part_of                                          | text                        | YES         |                                                  |
+| doc_d_002              | immediate_account                                | text                        | YES         |                                                  |
+| doc_d_002              | acceptance_document_id                           | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_002              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_002              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_002              | accounting_treasury_account                      | text                        | YES         |                                                  |
+| doc_d_002              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_002              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_002              | parent_id                                        | uuid                        | YES         |                                                  |
+| doc_d_002              | registration_date                                | date                        | YES         |                                                  |
+| doc_d_002              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_002              | additional_financing                             | boolean                     | YES         |                                                  |
+| doc_d_002              | treasury_account                                 | text                        | YES         |                                                  |
+| doc_d_002              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_002              | child_payment_document_id                        | uuid                        | YES         |                                                  |
+| doc_d_002              | child_payment_document_type                      | text                        | YES         |                                                  |
+| doc_d_002              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_002              | expected_transactions                            | text                        | YES         |                                                  |
+| doc_d_002              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_002              | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| doc_d_002              | immutable                                        | jsonb                       | YES         |                                                  |
+| doc_d_002              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_002              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_002              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_002              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_002              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_002              | send_to_eis                                      | boolean                     | YES         |                                                  |
+| doc_d_002              | pending_accounting_events                        | ARRAY                       | YES         |                                                  |
+| doc_d_003              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_003              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_003              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_003              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_003              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_003              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_003              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_003              | status                                           | text                        | NO          |                                                  |
+| doc_d_003              | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_003              | treasury_account                                 | text                        | YES         |                                                  |
+| doc_d_003              | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_003              | oktmo                                            | text                        | YES         |                                                  |
+| doc_d_003              | bcc                                              | text                        | YES         |                                                  |
+| doc_d_003              | analytical_group                                 | text                        | YES         |                                                  |
+| doc_d_003              | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_003              | receipt_allocation_id                            | uuid                        | YES         |                                                  |
+| doc_d_003              | payment_document_id                              | uuid                        | YES         |                                                  |
+| doc_d_003              | treasury_account_statement_id                    | uuid                        | YES         |                                                  |
+| doc_d_003              | allocation_rate_id                               | uuid                        | YES         |                                                  |
+| doc_d_003              | basis_document_id                                | uuid                        | YES         |                                                  |
+| doc_d_003              | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_003              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_003              | links                                            | jsonb                       | YES         |                                                  |
+| doc_d_003              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_003              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_003              | unclassified_reason                              | text                        | YES         |                                                  |
+| doc_d_003              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_003              | client_name                                      | text                        | YES         |                                                  |
+| doc_d_003              | inn                                              | text                        | YES         |                                                  |
+| doc_d_003              | kpp                                              | text                        | YES         |                                                  |
+| doc_d_003              | oktmo_ppo                                        | text                        | YES         |                                                  |
+| doc_d_003              | tofk_code                                        | text                        | YES         |                                                  |
+| doc_d_003              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_003              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_003              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_003              | basis_document_type                              | text                        | YES         |                                                  |
+| doc_d_003              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_003              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_003              | receipt_administrator                            | text                        | YES         |                                                  |
+| doc_d_003              | refund_request_id                                | uuid                        | YES         |                                                  |
+| doc_d_003              | client_decision_id                               | uuid                        | YES         |                                                  |
+| doc_d_003              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_003              | administered_payment_id                          | uuid                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_003              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_003              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_003              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_003              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_003              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_003              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_003              | request_gmp                                      | boolean                     | YES         |                                                  |
+| doc_d_003              | response_gmp                                     | boolean                     | YES         |                                                  |
+| doc_d_003              | tofk_delivery_date                               | timestamp without time zone | YES         |                                                  |
+| doc_d_003              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_003              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_003              | request_level_list                               | ARRAY                       | YES         |                                                  |
+| doc_d_003              | client_consolidated_register_code_list           | ARRAY                       | YES         |                                                  |
+| doc_d_003              | payment_document_type                            | text                        | YES         |                                                  |
+| doc_d_003              | basis_document_line_no                           | text                        | YES         |                                                  |
+| doc_d_003              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_003              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_003              | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| doc_d_003              | hide                                             | boolean                     | YES         |                                                  |
+| doc_d_003              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_003              | close_date                                       | date                        | YES         |                                                  |
+| doc_d_003              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_003              | closed_by_document_type                          | text                        | YES         |                                                  |
+| doc_d_003              | closed_by_document_id                            | uuid                        | YES         |                                                  |
+| doc_d_003              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_003              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_003              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_003              | currency_numeric_code                            | text                        | YES         |                                                  |
+| doc_d_003              | currency_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_003              | closing_document_type                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | id                                               | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | created_date                                     | timestamp without time zone | YES         |                                                  |
+| doc_d_003_extended     | created_by_id                                    | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_003_extended     | last_changed_date                                | timestamp without time zone | YES         |                                                  |
+| doc_d_003_extended     | last_changed_by_id                               | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_003_extended     | status                                           | text                        | YES         |                                                  |
+| doc_d_003_extended     | tofk                                             | text                        | YES         |                                                  |
+| doc_d_003_extended     | treasury_account                                 | text                        | YES         |                                                  |
+| doc_d_003_extended     | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_003_extended     | oktmo                                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | bcc                                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | analytical_group                                 | text                        | YES         |                                                  |
+| doc_d_003_extended     | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_003_extended     | receipt_allocation_id                            | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_id                              | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | treasury_account_statement_id                    | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | allocation_rate_id                               | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | basis_document_id                                | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | transport_history                                | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | links                                            | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | document_no                                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | document_date                                    | date                        | YES         |                                                  |
+| doc_d_003_extended     | unclassified_reason                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | client_name                                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | inn                                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | kpp                                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | oktmo_ppo                                        | text                        | YES         |                                                  |
+| doc_d_003_extended     | tofk_code                                        | text                        | YES         |                                                  |
+| doc_d_003_extended     | signatures                                       | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | attachments                                      | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_003_extended     | basis_document_type                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | document_type                                    | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | receipt_administrator                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | refund_request_id                                | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | client_decision_id                               | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | document_source                                  | text                        | YES         |                                                  |
+| doc_d_003_extended     | administered_payment_id                          | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_003_extended     | cancellation_reasons                             | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_003_extended     | has_attachments                                  | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | tags                                             | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | request_gmp                                      | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | response_gmp                                     | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | tofk_delivery_date                               | timestamp without time zone | YES         |                                                  |
+| doc_d_003_extended     | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_003_extended     | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | request_level_list                               | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | client_consolidated_register_code_list           | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | payment_document_type                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | basis_document_line_no                           | text                        | YES         |                                                  |
+| doc_d_003_extended     | idt                                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | service_group                                    | text                        | YES         |                                                  |
+| doc_d_003_extended     | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | hide                                             | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_003_extended     | close_date                                       | date                        | YES         |                                                  |
+| doc_d_003_extended     | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | closed_by_document_type                          | text                        | YES         |                                                  |
+| doc_d_003_extended     | closed_by_document_id                            | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_003_extended     | deleted                                          | boolean                     | YES         |                                                  |
+| doc_d_003_extended     | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_003_extended     | currency_numeric_code                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | currency_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_003_extended     | closing_document_type                            | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_no                              | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_date                            | date                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_basis_document_kind             | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_treasury_account_statement_date | date                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_transaction_purpose             | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_amount                          | numeric                     | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_inn                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_kpp                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_name                     | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_treasury_account         | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_bic                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_bank                     | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_inn                   | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_kpp                   | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_name                  | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_treasury_account      | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_bank_bic              | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_bank                  | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_oktmo                 | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_recipient_bcc                   | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_sender_status                   | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_transaction_basis               | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_basis_document_no               | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_basis_document_date             | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_payment_kind                    | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_transaction_id                  | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_tax_period                      | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_status                          | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_operation_id                    | text                        | YES         |                                                  |
+| doc_d_003_extended     | payment_document_transport_status                | text                        | YES         |                                                  |
+| doc_d_003_extended     | send_to_eis                                      | boolean                     | YES         |                                                  |
+| doc_d_016              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_016              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_016              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_016              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_016              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_016              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_016              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_016              | status                                           | text                        | NO          |                                                  |
+| doc_d_016              | document_name                                    | text                        | YES         |                                                  |
+| doc_d_016              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_016              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_016              | previous_statement_date                          | date                        | YES         |                                                  |
+| doc_d_016              | basis_document_kind_name                         | text                        | YES         |                                                  |
+| doc_d_016              | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_016              | treasury_account                                 | text                        | YES         |                                                  |
+| doc_d_016              | bank_bic                                         | text                        | YES         |                                                  |
+| doc_d_016              | processed                                        | boolean                     | YES         |                                                  |
+| doc_d_016              | incoming_balance                                 | numeric                     | YES         |                                                  |
+| doc_d_016              | outgoing_balance                                 | numeric                     | YES         |                                                  |
+| doc_d_016              | statement_total_debits                           | numeric                     | YES         |                                                  |
+| doc_d_016              | statement_total_credits                          | numeric                     | YES         |                                                  |
+| doc_d_016              | statement_debits_size                            | numeric                     | YES         |                                                  |
+| doc_d_016              | statement_credits_size                           | numeric                     | YES         |                                                  |
+| doc_d_016              | payment_total_debits                             | numeric                     | YES         |                                                  |
+| doc_d_016              | payment_total_credits                            | numeric                     | YES         |                                                  |
+| doc_d_016              | payment_debits_size                              | numeric                     | YES         |                                                  |
+| doc_d_016              | payment_credits_size                             | numeric                     | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_016              | tofk_delivery_date                               | timestamp without time zone | YES         |                                                  |
+| doc_d_016              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_016              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_016              | links                                            | jsonb                       | YES         |                                                  |
+| doc_d_016              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_016              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_016              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_016              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_016              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_016              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_016              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_016              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_016              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_016              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_016              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_016              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_016              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_016              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_016              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_016              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_016              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_016              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_016              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_016              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_016              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_016_entry        | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_016_entry        | parent_id                                        | uuid                        | NO          |                                                  |
+| doc_d_016_entry        | debit_credit_type                                | text                        | YES         |                                                  |
+| doc_d_016_entry        | document_no                                      | text                        | YES         |                                                  |
+| doc_d_016_entry        | document_date                                    | date                        | YES         |                                                  |
+| doc_d_016_entry        | payment_document_external_id                     | uuid                        | YES         |                                                  |
+| doc_d_016_entry        | payment_document_type                            | text                        | YES         |                                                  |
+| doc_d_016_entry        | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_016_entry        | processed                                        | boolean                     | YES         | false                                            |
+| doc_d_016_entry        | transaction_kind                                 | numeric                     | YES         |                                                  |
+| doc_d_016_entry        | incoming_payment_document                        | boolean                     | YES         | false                                            |
+| doc_d_016_entry        | immutable                                        | boolean                     | YES         | false                                            |
+| doc_d_016_entry        | bank_bic                                         | text                        | YES         |                                                  |
+| doc_d_016_entry        | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_016_entry        | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_016_entry        | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_016_entry        | sender_kpp                                       | text                        | YES         |                                                  |
+| doc_d_016_entry        | basis_document_kind                              | text                        | YES         |                                                  |
+| doc_d_016_entry        | transactions                                     | text                        | YES         |                                                  |
+| doc_d_016_entry        | payment_document_id                              | uuid                        | YES         |                                                  |
+| doc_d_016_entry        | line_no                                          | numeric                     | YES         |                                                  |
+| doc_d_016_entry        | recipient_bcc                                    | text                        | YES         |                                                  |
+| doc_d_016_entry        | sender_oktmo                                     | text                        | YES         |                                                  |
+| doc_d_016_entry        | executed                                         | boolean                     | YES         | false                                            |
+| doc_d_016_entry        | payment_document_no                              | text                        | YES         |                                                  |
+| doc_d_016_entry        | payment_document_amount                          | numeric                     | YES         |                                                  |
+| doc_d_016_entry        | last_changed_date                                | timestamp without time zone | YES         | now()                                            |
+| doc_d_016_entry        | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_016_entry        | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_016_entry        | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_016_entry        | treasury_account_statement_customs_payments_id   | uuid                        | YES         |                                                  |
+| doc_d_016_entry        | external_line_no                                 | integer                     | YES         |                                                  |
+| doc_d_019              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_019              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_019              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_019              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_019              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_019              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_019              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_019              | status                                           | text                        | NO          |                                                  |
+| doc_d_019              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_019              | links                                            | jsonb                       | NO          | '{}'::jsonb                                      |
+| doc_d_019              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_019              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_019              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_019              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_019              | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_019              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_019              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_019              | total_order_amount                               | numeric                     | YES         |                                                  |
+| doc_d_019              | total_amount                                     | numeric                     | YES         |                                                  |
+| doc_d_019              | sender_bank_name                                 | text                        | YES         |                                                  |
+| doc_d_019              | sender_bank                                      | text                        | YES         |                                                  |
+| doc_d_019              | recipient_bank_name                              | text                        | YES         |                                                  |
+| doc_d_019              | recipient_bank                                   | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_019              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_019              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_019              | tofk_delivery_date                               | timestamp without time zone | YES         |                                                  |
+| doc_d_019              | registration_date                                | date                        | YES         |                                                  |
+| doc_d_019              | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_019              | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_019              | line_count                                       | numeric                     | YES         |                                                  |
+| doc_d_019              | document_target                                  | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_019              | status_registration                              | text                        | YES         |                                                  |
+| doc_d_019              | status_treasury                                  | text                        | YES         |                                                  |
+| doc_d_019              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_019              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_019              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_019              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_019              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_019              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_019              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_019              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_019              | kind_registry                                    | text                        | YES         |                                                  |
+| doc_d_019              | recipient_oktmo_tofk                             | text                        | YES         |                                                  |
+| doc_d_019              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_019              | transactions                                     | text                        | YES         |                                                  |
+| doc_d_019              | receipt_technical_id                             | uuid                        | YES         |                                                  |
+| doc_d_019              | payment_clarification_request_id                 | uuid                        | YES         |                                                  |
+| doc_d_019              | payment_clarification_notice_id                  | uuid                        | YES         |                                                  |
+| doc_d_019              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_019              | transactions_expected                            | text                        | YES         |                                                  |
+| doc_d_019              | wires                                            | ARRAY                       | YES         |                                                  |
+| doc_d_019              | expected_wires                                   | ARRAY                       | YES         |                                                  |
+| doc_d_019              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_019              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_019              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_019              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_019              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_019              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_019              | unclassified_registration_year_mismatch          | boolean                     | YES         |                                                  |
+| doc_d_019              | basis_document_id                                | uuid                        | YES         |                                                  |
+| doc_d_019              | pending_accounting_events                        | ARRAY                       | YES         |                                                  |
+| doc_d_019_entry        | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_019_entry        | parent_id                                        | uuid                        | NO          |                                                  |
+| doc_d_019_entry        | order_external_id                                | uuid                        | YES         |                                                  |
+| doc_d_019_entry        | order_date                                       | date                        | YES         |                                                  |
+| doc_d_019_entry        | order_no                                         | text                        | YES         |                                                  |
+| doc_d_019_entry        | registry_no                                      | text                        | YES         |                                                  |
+| doc_d_019_entry        | unclassified_registration_date                   | date                        | YES         |                                                  |
+| doc_d_019_entry        | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_019_entry        | sender_kpp                                       | text                        | YES         |                                                  |
+| doc_d_019_entry        | recipient_inn                                    | text                        | YES         |                                                  |
+| doc_d_019_entry        | recipient_kpp                                    | text                        | YES         |                                                  |
+| doc_d_019_entry        | bcc                                              | text                        | YES         |                                                  |
+| doc_d_019_entry        | oktmo                                            | text                        | YES         |                                                  |
+| doc_d_019_entry        | order_amount                                     | numeric                     | YES         |                                                  |
+| doc_d_019_entry        | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_019_entry        | comment                                          | text                        | YES         |                                                  |
+| doc_d_019_entry        | receipt_technical_external_id                    | uuid                        | YES         |                                                  |
+| doc_d_019_entry        | analytical_group                                 | text                        | YES         |                                                  |
+| doc_d_019_entry        | account                                          | text                        | YES         |                                                  |
+| doc_d_019_entry        | list_accounts_adb                                | text                        | YES         |                                                  |
+| doc_d_019_entry        | kind_form_registr                                | boolean                     | YES         |                                                  |
+| doc_d_019_entry        | order_id                                         | uuid                        | YES         |                                                  |
+| doc_d_019_entry        | order_document_type                              | text                        | YES         |                                                  |
+| doc_d_019_entry        | receipt_technical_id                             | uuid                        | YES         |                                                  |
+| doc_d_019_entry        | order_object_type                                | text                        | YES         |                                                  |
+| doc_d_019_entry        | last_changed_date                                | timestamp without time zone | YES         | now()                                            |
+| doc_d_019_entry        | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_019_entry        | obd                                              | boolean                     | YES         |                                                  |
+| doc_d_019_entry        | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_019_entry        | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_022              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_022              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_022              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_022              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_022              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_022              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_022              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_022              | status                                           | text                        | NO          |                                                  |
+| doc_d_022              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_022              | links                                            | jsonb                       | NO          | '{}'::jsonb                                      |
+| doc_d_022              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_022              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_022              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_022              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_022              | tofk                                             | text                        | YES         |                                                  |
+| doc_d_022              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_022              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_022              | org_names                                        | ARRAY                       | YES         |                                                  |
+| doc_d_022              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_022              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_022              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_022              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_022              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_022              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_022              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_022              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_022              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_022              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_022              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_022              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_022              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_022              | total_order_amount                               | numeric                     | YES         |                                                  |
+| doc_d_022              | total_order_currency_amount                      | numeric                     | YES         |                                                  |
+| doc_d_022              | sender_tofk                                      | text                        | YES         |                                                  |
+| doc_d_022              | sender_tofk_name                                 | text                        | YES         |                                                  |
+| doc_d_022              | recipient_tofk                                   | text                        | YES         |                                                  |
+| doc_d_022              | recipient_tofk_name                              | text                        | YES         |                                                  |
+| doc_d_022              | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_022              | recipient_account                                | text                        | YES         |                                                  |
+| doc_d_022              | tofk_delivery_date                               | timestamp without time zone | YES         |                                                  |
+| doc_d_022              | registration_date                                | date                        | YES         |                                                  |
+| doc_d_022              | line_count                                       | numeric                     | YES         |                                                  |
+| doc_d_022              | registr                                          | text                        | YES         |                                                  |
+| doc_d_022              | recipient_oktmo_tofk                             | text                        | YES         |                                                  |
+| doc_d_022              | pending_accounting_events                        | ARRAY                       | YES         |                                                  |
+| doc_d_022              | payment_clarification_request_id                 | uuid                        | YES         |                                                  |
+| doc_d_022              | payment_clarification_notice_id                  | uuid                        | YES         |                                                  |
+| doc_d_022              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_022              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_022              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_022              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_022              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_022_entry        | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_022_entry        | parent_id                                        | uuid                        | NO          |                                                  |
+| doc_d_022_entry        | line_no                                          | numeric                     | YES         |                                                  |
+| doc_d_022_entry        | treasury_account_statement_date                  | date                        | YES         |                                                  |
+| doc_d_022_entry        | receipt_technical_id                             | uuid                        | YES         |                                                  |
+| doc_d_022_entry        | payment_document_id                              | uuid                        | YES         |                                                  |
+| doc_d_022_entry        | payment_document_no                              | text                        | YES         |                                                  |
+| doc_d_022_entry        | payment_document_date                            | date                        | YES         |                                                  |
+| doc_d_022_entry        | payment_document_type                            | text                        | YES         |                                                  |
+| doc_d_022_entry        | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_022_entry        | sender_inn                                       | text                        | YES         |                                                  |
+| doc_d_022_entry        | recipient_kpp                                    | text                        | YES         |                                                  |
+| doc_d_022_entry        | oktmo                                            | text                        | YES         |                                                  |
+| doc_d_022_entry        | bcc                                              | text                        | YES         |                                                  |
+| doc_d_022_entry        | analytical_group                                 | text                        | YES         |                                                  |
+| doc_d_022_entry        | currency_numeric_code                            | text                        | YES         |                                                  |
+| doc_d_022_entry        | currency_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_022_entry        | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_022_entry        | payment_document_external_id                     | uuid                        | YES         |                                                  |
+| doc_d_022_entry        | last_changed_date                                | timestamp without time zone | YES         | now()                                            |
+| doc_d_022_entry        | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_022_entry        | tofk                                             | text                        | NO          | '0000'::text                                     |
+| doc_d_022_entry        | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_027              | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_027              | created_date                                     | timestamp without time zone | NO          |                                                  |
+| doc_d_027              | created_by_id                                    | uuid                        | NO          |                                                  |
+| doc_d_027              | created_by_name                                  | text                        | YES         |                                                  |
+| doc_d_027              | last_changed_date                                | timestamp without time zone | NO          |                                                  |
+| doc_d_027              | last_changed_by_id                               | uuid                        | NO          |                                                  |
+| doc_d_027              | last_changed_by_name                             | text                        | YES         |                                                  |
+| doc_d_027              | status                                           | text                        | NO          |                                                  |
+| doc_d_027              | transport_history                                | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_027              | links                                            | jsonb                       | NO          | '{}'::jsonb                                      |
+| doc_d_027              | document_no                                      | text                        | YES         |                                                  |
+| doc_d_027              | document_date                                    | date                        | YES         |                                                  |
+| doc_d_027              | document_source                                  | text                        | YES         |                                                  |
+| doc_d_027              | document_type                                    | text                        | YES         |                                                  |
+| doc_d_027              | tofk                                             | text                        | YES         |                                                  |
+| doc_d_027              | service_group                                    | text                        | YES         |                                                  |
+| doc_d_027              | orgs                                             | ARRAY                       | YES         |                                                  |
+| doc_d_027              | org_names                                        | ARRAY                       | YES         |                                                  |
+| doc_d_027              | tags                                             | ARRAY                       | YES         | '{}'::text[]                                     |
+| doc_d_027              | created_by_organization                          | text                        | YES         |                                                  |
+| doc_d_027              | has_attachments                                  | boolean                     | YES         | false                                            |
+| doc_d_027              | attachments                                      | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_027              | signatures                                       | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_027              | cancellation_reasons                             | jsonb                       | NO          | '[]'::jsonb                                      |
+| doc_d_027              | reconciliation                                   | jsonb                       | YES         |                                                  |
+| doc_d_027              | reconciliation_participants                      | ARRAY                       | YES         |                                                  |
+| doc_d_027              | reconciliation_participants_names                | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_phone_client             | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_name_client              | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_title_client             | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_date_client              | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_name_client            | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_title_client           | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_date_client            | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_name_client            | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_title_client           | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_date_client            | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_phone_tofk               | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_name_tofk                | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_title_tofk               | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_executor_date_tofk                | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_name_tofk              | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_title_tofk             | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_accountant_date_tofk              | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_name_tofk              | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_title_tofk             | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_supervisor_date_tofk              | date                        | YES         |                                                  |
+| doc_d_027              | reconciliation_stage_client                      | text                        | YES         |                                                  |
+| doc_d_027              | reconciliation_stage_tofk                        | text                        | YES         |                                                  |
+| doc_d_027              | transport_status                                 | text                        | YES         |                                                  |
+| doc_d_027              | transport_integration                            | ARRAY                       | YES         |                                                  |
+| doc_d_027              | external_id                                      | uuid                        | YES         |                                                  |
+| doc_d_027              | currency_date                                    | date                        | YES         |                                                  |
+| doc_d_027              | currency_amount                                  | numeric                     | YES         |                                                  |
+| doc_d_027              | currency_alphabetical_code                       | text                        | YES         |                                                  |
+| doc_d_027              | currency_numeric_code                            | text                        | YES         |                                                  |
+| doc_d_027              | amount                                           | numeric                     | YES         |                                                  |
+| doc_d_027              | exchange_rate                                    | text                        | YES         |                                                  |
+| doc_d_027              | creditor_name                                    | text                        | YES         |                                                  |
+| doc_d_027              | creditor_account                                 | text                        | YES         |                                                  |
+| doc_d_027              | creditor_bank                                    | text                        | YES         |                                                  |
+| doc_d_027              | creditor_bik                                     | text                        | YES         |                                                  |
+| doc_d_027              | creditor_treasury_account                        | text                        | YES         |                                                  |
+| doc_d_027              | customs_code                                     | text                        | YES         |                                                  |
+| doc_d_027              | customs_inn                                      | text                        | YES         |                                                  |
+| doc_d_027              | customs_name                                     | text                        | YES         |                                                  |
+| doc_d_027              | sender_name                                      | text                        | YES         |                                                  |
+| doc_d_027              | sender_bank_name                                 | text                        | YES         |                                                  |
+| doc_d_027              | creditor_info                                    | text                        | YES         |                                                  |
+| doc_d_027              | transaction_info                                 | text                        | YES         |                                                  |
+| doc_d_027              | sender_account                                   | text                        | YES         |                                                  |
+| doc_d_027              | transaction_purpose                              | text                        | YES         |                                                  |
+| doc_d_027              | currency_initial_amount                          | text                        | YES         |                                                  |
+| doc_d_027              | rate                                             | text                        | YES         |                                                  |
+| doc_d_027              | expense_details                                  | text                        | YES         |                                                  |
+| doc_d_027              | sender_expense                                   | text                        | YES         |                                                  |
+| doc_d_027              | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_027              | deleted                                          | boolean                     | YES         | false                                            |
+| doc_d_027              | draft                                            | jsonb                       | YES         |                                                  |
+| doc_d_027              | schedule_task_id                                 | uuid                        | YES         |                                                  |
+| doc_d_027              | shards                                           | ARRAY                       | YES         |                                                  |
+| doc_d_027_entry        | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| doc_d_027_entry        | parent_id                                        | uuid                        | NO          |                                                  |
+| doc_d_027_entry        | immediate_analytical_group                       | text                        | YES         |                                                  |
+| doc_d_027_entry        | immediate_bcc                                    | text                        | YES         |                                                  |
+| doc_d_027_entry        | immediate_account                                | text                        | YES         |                                                  |
+| doc_d_027_entry        | immediate_oktmo                                  | text                        | YES         |                                                  |
+| doc_d_027_entry        | currency_line_amount                             | numeric                     | YES         |                                                  |
+| doc_d_027_entry        | line_amount                                      | numeric                     | YES         |                                                  |
+| doc_d_027_entry        | registration_date                                | date                        | YES         |                                                  |
+| doc_d_027_entry        | tofk                                             | text                        | YES         |                                                  |
+| doc_d_027_entry        | last_changed_date                                | timestamp without time zone | YES         | now()                                            |
+| doc_d_027_entry        | idt                                              | text                        | YES         | (ulid_generate())::text                          |
+| doc_d_027_entry        | deleted                                          | boolean                     | YES         | false                                            |
+| example                | id                                               | uuid                        | NO          | public.gen_random_uuid()                         |
+| example                | code                                             | character varying           | NO          |                                                  |
+| example                | name                                             | character varying           | NO          |                                                  |
+| example                | archived                                         | boolean                     | NO          | false                                            |
+| example                | extra_fields                                     | jsonb                       | NO          | '{}'::jsonb                                      |
+| payment_documents      | idt                                              | text                        | YES         |                                                  |
+| payment_documents      | document_no                                      | text                        | YES         |                                                  |
+| payment_documents      | document_date                                    | date                        | YES         |                                                  |
+| payment_documents      | execution_date                                   | date                        | YES         |                                                  |
+| payment_documents      | amount                                           | numeric                     | YES         |                                                  |
+| payment_documents      | currency                                         | text                        | YES         |                                                  |
+| payment_documents      | transaction_type_code                            | text                        | YES         |                                                  |
+| payment_documents      | document_type                                    | text                        | YES         |                                                  |
+| payment_documents      | basis_document_kind                              | text                        | YES         |                                                  |
+| payment_documents      | basis_document_kind_name                         | text                        | YES         |                                                  |
+| payment_documents      | transaction_kind                                 | text                        | YES         |                                                  |
+| payment_documents      | transaction_precedence                           | text                        | YES         |                                                  |
+| payment_documents      | transactions                                     | text                        | YES         |                                                  |
+| payment_documents      | registration_date                                | date                        | YES         |                                                  |
+| payment_documents      | delivery_date                                    | date                        | YES         |                                                  |
+| payment_documents      | charge_date                                      | date                        | YES         |                                                  |
+| payment_documents      | treasury_account_statement_date                  | date                        | YES         |                                                  |
+| payment_documents      | treasury_account                                 | text                        | YES         |                                                  |
+| payment_documents      | tofk                                             | text                        | YES         |                                                  |
+| payment_documents      | debit_credit_type                                | text                        | YES         |                                                  |
+| payment_documents      | transaction_id                                   | text                        | YES         |                                                  |
+| payment_documents      | author_id                                        | text                        | YES         |                                                  |
+| payment_documents      | operation_id                                     | text                        | YES         |                                                  |
+| payment_documents      | ed_no                                            | text                        | YES         |                                                  |
+| payment_documents      | ed_date                                          | date                        | YES         |                                                  |
+| payment_documents      | status                                           | text                        | YES         |                                                  |
+| payment_documents      | analytical_group                                 | text                        | YES         |                                                  |
+| payment_documents      | sender_inn                                       | text                        | YES         |                                                  |
+| payment_documents      | sender_kpp                                       | text                        | YES         |                                                  |
+| payment_documents      | sender_name                                      | text                        | YES         |                                                  |
+| payment_documents      | sender_treasury_account                          | text                        | YES         |                                                  |
+| payment_documents      | sender_bank_correspondent_account                | text                        | YES         |                                                  |
+| payment_documents      | sender_bank_bic                                  | text                        | YES         |                                                  |
+| payment_documents      | sender_bank                                      | text                        | YES         |                                                  |
+| payment_documents      | sender_account                                   | text                        | YES         |                                                  |
+| payment_documents      | recipient_inn                                    | text                        | YES         |                                                  |
+| payment_documents      | recipient_kpp                                    | text                        | YES         |                                                  |
+| payment_documents      | recipient_name                                   | text                        | YES         |                                                  |
+| payment_documents      | recipient_treasury_account                       | text                        | YES         |                                                  |
+| payment_documents      | recipient_bank_correspondent_account             | text                        | YES         |                                                  |
+| payment_documents      | recipient_bank_bic                               | text                        | YES         |                                                  |
+| payment_documents      | recipient_bank                                   | text                        | YES         |                                                  |
+| payment_documents      | recipient_account                                | text                        | YES         |                                                  |
+| payment_documents      | faip                                             | text                        | YES         |                                                  |
+| payment_documents      | government_contract_id                           | text                        | YES         |                                                  |
+| payment_documents      | transaction_purpose                              | text                        | YES         |                                                  |
+| payment_documents      | sender_status                                    | text                        | YES         |                                                  |
+| payment_documents      | recipient_bcc                                    | text                        | YES         |                                                  |
+| payment_documents      | recipient_oktmo                                  | text                        | YES         |                                                  |
+| payment_documents      | transaction_basis                                | text                        | YES         |                                                  |
+| payment_documents      | tax_period                                       | text                        | YES         |                                                  |
+| payment_documents      | basis_document_no                                | text                        | YES         |                                                  |
+| payment_documents      | basis_document_date                              | text                        | YES         |                                                  |
+| payment_documents      | payment_kind                                     | text                        | YES         |                                                  |
+| payment_documents      | id                                               | uuid                        | YES         |                                                  |
+| payment_documents      | external_id                                      | uuid                        | YES         |                                                  |
+| payment_documents      | requires_classification                          | boolean                     | YES         |                                                  |
+| payment_documents      | has_attachments                                  | boolean                     | YES         |                                                  |
+| payment_documents      | part_of                                          | boolean                     | YES         |                                                  |
+| payment_documents      | document_source_kind                             | text                        | YES         |                                                  |
+| payment_documents      | additional_financing                             | boolean                     | YES         |                                                  |
+| payment_documents      | receipt_allocation_id                            | text                        | YES         |                                                  |
+| payment_documents      | document_source                                  | text                        | YES         |                                                  |
+| payment_documents      | transport_status                                 | text                        | YES         |                                                  |
+| payment_documents      | tags                                             | ARRAY                       | YES         |                                                  |
+| payment_documents      | orgs                                             | ARRAY                       | YES         |                                                  |
+| payment_documents      | shards                                           | ARRAY                       | YES         |                                                  |
+| payment_documents      | signatures                                       | jsonb                       | YES         |                                                  |
+| payment_documents      | target_object_type                               | text                        | YES         |                                                  |
+| payment_documents      | moved_to_operational_db                          | boolean                     | YES         |                                                  |
+| payment_documents      | created_date                                     | timestamp without time zone | YES         |                                                  |
+| payment_documents      | last_changed_date                                | timestamp without time zone | YES         |                                                  |
+| payment_documents      | deleted                                          | boolean                     | YES         |                                                  |
+| rms_deletions          | schema_name                                      | text                        | NO          |                                                  |
+| rms_deletions          | table_name                                       | text                        | NO          |                                                  |
+| rms_deletions          | id                                               | uuid                        | NO          |                                                  |
+| rms_deletions          | deleted                                          | timestamp without time zone | YES         | (now() AT TIME ZONE 'utc'::text)                 |
+| rms_modifications      | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| rms_modifications      | object_type                                      | text                        | NO          |                                                  |
+| rms_modifications      | instant                                          | timestamp without time zone | YES         | now()                                            |
+| rms_runtime_migrations | id                                               | uuid                        | NO          | ulid_generate()                                  |
+| rms_runtime_migrations | object_type                                      | text                        | NO          |                                                  |
+| rms_runtime_migrations | code                                             | text                        | NO          |                                                  |
+| rms_runtime_migrations | instant                                          | timestamp without time zone | YES         | now()                                            |
+| rms_runtime_migrations | min                                              | uuid                        | NO          | '00000000-0000-0000-0000-000000000000'::uuid     |
+| rms_runtime_migrations | max                                              | uuid                        | NO          | ulid_generate()                                  |
+| view_definitions       | id                                               | bigint                      | NO          | nextval('bsp.view_definitions_id_seq'::regclass) |
+| view_definitions       | schema_name                                      | text                        | YES         |                                                  |
+| view_definitions       | view_name                                        | text                        | YES         |                                                  |
+| view_definitions       | dependencies                                     | ARRAY                       | YES         |                                                  |
+| view_definitions       | state                                            | text                        | YES         |                                                  |
+| view_definitions       | drop_ddl                                         | text                        | YES         |                                                  |
+| view_definitions       | create_ddl                                       | text                        | YES         |                                                  |
++------------------------+--------------------------------------------------+-----------------------------+-------------+--------------------------------------------------+
+

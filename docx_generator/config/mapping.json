@@ -1,0 +1,38 @@
+{
+  "bra": {
+    "title": "Администрирование доходов бюджета",
+    "section": "3.2.3.1",
+    "table_no": "7",
+    "attachment": "bra.txt"
+  },
+  "bsp": {
+    "title": "Анализатор платежей",
+    "section": "3.2.3.2",
+    "table_no": "8",
+    "attachment": "bsp.txt"
+  },
+  "rca": {
+    "title": "Распределение бюджетных средств",
+    "section": "3.2.3.3",
+    "table_no": "9",
+    "attachment": "rca.txt"
+  },
+  "ref": {
+    "title": "Нормативно-справочная информация (НСИ)",
+    "section": "3.2.3.4",
+    "table_no": "10",
+    "attachment": "ref.txt"
+  },
+  "arp": {
+    "title": "Отчетность",
+    "section": "3.2.3.5",
+    "table_no": "11",
+    "attachment": "arp.txt"
+  },
+  "urs": {
+    "title": "Документы прошлых лет",
+    "section": "3.2.3.6",
+    "table_no": "12",
+    "attachment": "urs.txt"
+  }
+}
